@@ -60,6 +60,11 @@ class AnomaliSimulator:
         if self.anomali_turu == "structuring":
             return self.structuring_anomalisi_uret(esik_tutar=100_000, alt_limit=95_000)
 
+        if self.anomali_turu == "card_testing":
+            return self.card_testing_anomalisi_uret(
+                kucuk_alt=0, kucuk_ust=50, buyuk_alt=20_000, buyuk_ust=300_000
+            )
+
         #!--------Kimlik--------
         islem_id = random.randint(1, 1_000_000)
         islem_zamani = datetime.now()
@@ -168,6 +173,88 @@ class AnomaliSimulator:
             alici_banka_kodu = f"BK_{random.randint(10, 99)}"
 
             miktar = random.randint(alt_limit, esik_tutar - 1)
+            para_birimi = f"{fake.currency_symbol()}"
+            islem_turu = islem_turu_list[random.randint(0, 3)]
+            aciklama = random.choice(dsc.NORMAL_ACIKLAMALAR)
+
+            yeni_transfer = Transfer(
+                islem_id=islem_id,
+                islem_zamani=islem_zamani,
+                gonderen_id=gonderen_id,
+                gonderen_ad_soyad=gonderen_ad_soyad,
+                gonderen_iban=gonderen_iban,
+                gonderen_hesap_turu=hesap_turu,
+                gonderen_son_sifre_degisimi=son_sifre_degisimtarihi,
+                alici_ad_soyad=alici_ad_soyad,
+                alici_iban=alici_iban,
+                alici_banka_kodu=alici_banka_kodu,
+                miktar=miktar,
+                para_birimi=para_birimi,
+                islem_turu=islem_turu,
+                aciklama=aciklama,
+                ip_adresi=ip_adresi,
+                cihaz_id=cihaz_id,
+                cihaz_turu=cihaz_turu,
+                isletim_sistemi=isletim_sistemi,
+                sehir=sehir,
+                ulke=ulke,
+                enlem=enlem,
+                boylam=boylam,
+            )
+
+            yeni_transfer.yazdir()
+            islemler.append(yeni_transfer)
+
+        return islemler
+
+    def card_testing_anomalisi_uret(
+        self,
+        kucuk_alt=0,
+        kucuk_ust=50,
+        buyuk_alt=20_000,
+        buyuk_ust=300_000,
+        deneme_sayisi=1,
+    ):
+        if deneme_sayisi is None:
+            deneme_sayisi = 1
+
+        gonderen_id = random.randint(1, 1_000_000)
+        gonderen_ad_soyad = self.benzersiz_ad_soyad_uret()
+        gonderen_iban = self.benzersiz_iban_uret()
+        hesap_turu = hesap_turu_list[random.randint(0, 2)]
+        son_sifre_degisimtarihi = self.sifre_degisim_tarihi_uret()
+
+        ip_adresi = fake.ipv4()
+        cihaz_id = fake.uuid4()
+        cihaz_turu = cihaz_turu_list[random.randint(0, 5)]
+        isletim_sistemi = random.randint(0, 18)
+
+        rndNumber = random.randint(0, 32)
+        ulke = Locs.locations[rndNumber].country
+        sehir = Locs.locations[rndNumber].city
+        enlem = Locs.locations[rndNumber].lat
+        boylam = Locs.locations[rndNumber].lon
+
+        islemler = []
+        baslangic_zamani = datetime.now() - timedelta(minutes=random.randint(10, 60))
+
+        gecen_dakika = 0
+
+        # Önce küçük miktar(lar) (0-50 arası), ardından büyük miktar çekimi
+        tutarlar = [random.randint(kucuk_alt, kucuk_ust) for _ in range(deneme_sayisi)]
+        tutarlar.append(random.randint(buyuk_alt, buyuk_ust))
+
+        for miktar in tutarlar:
+            islem_id = random.randint(1, 1_000_000)
+
+            # Kronolojik sırayı bozmamak için dakikayı ekleyerek ilerletiyoruz
+            gecen_dakika += random.randint(1, 5)
+            islem_zamani = baslangic_zamani + timedelta(minutes=gecen_dakika)
+
+            alici_ad_soyad = self.benzersiz_ad_soyad_uret()
+            alici_iban = self.benzersiz_iban_uret()
+            alici_banka_kodu = f"BK_{random.randint(10, 99)}"
+
             para_birimi = f"{fake.currency_symbol()}"
             islem_turu = islem_turu_list[random.randint(0, 3)]
             aciklama = random.choice(dsc.NORMAL_ACIKLAMALAR)

@@ -13,6 +13,8 @@ def main():
         sim.fake_veriler_olustur()
     sim = AnomaliSimulator(anomali_turu="structuring")
     sim.fake_veriler_olustur()
+    sim = AnomaliSimulator(anomali_turu="card_testing")
+    sim.fake_veriler_olustur()
 
 
 if __name__ == "__main__":

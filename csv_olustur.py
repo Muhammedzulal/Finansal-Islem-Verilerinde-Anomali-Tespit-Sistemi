@@ -55,12 +55,12 @@ def veri_uret():
 
             # Eğer zar 99 veya 100 gelirse (Yaklaşık %2 ihtimal) Anomali üret
             if zar >= 99:
-                secilen_anomali = random.choice(["sifre", "structuring"])
+                secilen_anomali = random.choice(["sifre", "structuring", "card_testing"])
                 sim.anomali_turu = secilen_anomali
                 sonuc = sim.fake_veriler_olustur()
 
-                if secilen_anomali == "structuring":
-                    # Structuring bir liste döner, içindeki her işlemi CSV'ye ekliyoruz
+                if isinstance(sonuc, list):
+                    # Structuring veya card_testing bir liste döner, içindeki her işlemi CSV'ye ekliyoruz
                     for transfer in sonuc:
                         islemler.append((transfer, 1, secilen_anomali.upper()))
                         anomali_sayaci += 1
@@ -76,7 +76,7 @@ def veri_uret():
                 islemler.append((sonuc, 0, "NORMAL"))
                 normal_sayaci += 1
 
-    # Structuring çoklu veri eklediği veya aynı anlarda üretildiği için ID çakışmaları olabilir
+    # Structuring ve card_testing çoklu veri eklediği veya aynı anlarda üretildiği için ID çakışmaları olabilir
     # Çakışmaları engellemek için yeniden numaralandırıyoruz
     kullanilan_idler = set()
     for transfer, _, _ in islemler:
