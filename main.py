@@ -1,3 +1,4 @@
+from anomali_uretec import AnomaliSimulator
 from csv_olustur import veri_uret, csv_kaydet
 
 
