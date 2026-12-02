@@ -1,7 +1,4 @@
-"""Normal ve anomalili banka işlemlerini üretip CSV'ye kaydeder."""
-
 from csv_olustur import veri_uret, csv_kaydet
-from anomali_uretec import AnomaliSimulator
 
 
 def main():
