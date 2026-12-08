@@ -1,0 +1,8 @@
+faker
+pandas
+numpy
+scikit-learn
+openpyxl
+matplotlib
+joblib
+streamlit>=1.45

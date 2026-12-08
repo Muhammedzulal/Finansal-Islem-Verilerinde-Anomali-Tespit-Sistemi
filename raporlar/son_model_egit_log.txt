@@ -1,0 +1,45 @@
+⏳ Veri hattı çalıştırılıyor (öznitelik mühendisliği + ölçekleme)...
+⏳ 3 farklı makine öğrenimi modeli eğitiliyor ve test ediliyor...
+
+====================================================================================
+  🤖 FİNANSAL ANOMALİ TESPİT MODELİ — KARŞILAŞTIRMA VE PERFORMANS RAPORU
+====================================================================================
+
+MODEL ADI                          |     ACC |    PREC |  RECALL |      F1 |     AUC | TP/FN/FP
+------------------------------------------------------------------------------------
+Random Forest (Denetimli)        ★ | %99.60 | %90.00 | %90.00 | %90.00 | %99.02 | 36/4/4
+HistGradientBoosting (Denetimli)   | %99.40 | %91.18 | %77.50 | %83.78 | %98.16 | 31/9/3
+Isolation Forest (Denetimsiz)      | %97.95 | %48.84 | %52.50 | %50.60 | %91.81 | 21/19/22
+
+▶ SEÇİLEN EN İYİ MODEL: Random Forest (Denetimli)
+  • Test Setindeki Toplam İşlem   : 2,000
+  • Doğru Yakalanan Anomali (TP)  : 36 / 40 (%90.00)
+  • Kaçırılan Anomali (FN)        : 4 / 40
+  • Yanlış Alarm / Normal->Anomali (FP): 4 / 1960
+  • Doğru Normal Tahmini (TN)     : 1956 / 1960
+
+▶ SENARYO BAZLI YAKALAMA İSTATİSTİKLERİ (TEST KÜMESİ):
+  SENARYO              | TOPLAM | YAKALANAN / DOĞRU | KAÇIRILAN / HATA | BAŞARI
+  ------------------------------------------------------------------------------
+  CARD_TESTING         |      8 |                 8 |                0 | %100.00
+  IMPOSSIBLE_TRAVEL    |      8 |                 5 |                3 | % 62.50
+  SIFRE                |      8 |                 7 |                1 | % 87.50
+  STRUCTURING          |      8 |                 8 |                0 | %100.00
+  VELOCITY             |      8 |                 8 |                0 | %100.00
+  NORMAL               |   1960 |              1956 |                4 | % 99.80
+
+▶ MODELİN KARAR VERİRKEN EN ÇOK KULLANDIĞI ÖZNİTELİKLER:
+    - son_1saat_toplam_tutar_log      : %26.34
+    - log_miktar                      : %19.30
+    - onceki_islemden_gecen_dk        : %10.65
+    - sifre_degisiminden_gecen_dk     : %10.22
+    - son_1saat_islem_sayisi          : % 7.26
+    - onceki_islem_tutar_orani_log    : % 5.96
+    - son_5dk_islem_sayisi            : % 5.14
+    - mikro_tutar                     : % 4.00
+
+▶ KAYDEDİLEN ÇIKTILAR:
+    🧠 Eğitilmiş Model   : C:\Users\Ensar\Desktop\Finansal-Islem-Verilerinde-Anomali-Tespit-Sistemi\modeller\en_iyi_anomali_modeli.joblib
+    📈 Performans Grafiği: C:\Users\Ensar\Desktop\Finansal-Islem-Verilerinde-Anomali-Tespit-Sistemi\raporlar\model_performans.png
+    📂 Eğitim/Test Verisi: C:\Users\Ensar\Desktop\Finansal-Islem-Verilerinde-Anomali-Tespit-Sistemi\veri
+====================================================================================
